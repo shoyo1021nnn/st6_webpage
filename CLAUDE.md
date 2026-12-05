@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `fighter_tool_for_PCVer.html` — 会場の PC／サイネージ用
 - `fighter_tool_for_smartphoneVer.html` — スマホ用（PC版ヘッダーの QR コード `SF6_image/QR_SF6_manual_smartphoneVer.png` から誘導）
 
-2ファイルは同じ元（`archive/fighter_tool_Ver13.html`）から派生したコピーで、共通コードはない。**技データや共通ロジックを変えるときは両方に同じ変更を入れること。**
+2ファイルは同じ元（`archive/fighter_tool_Ver13.html`）から派生したコピー。共有しているのは技データ `moves.js` だけで、それ以外の HTML・CSS・JS（メニュー生成や動画再生の関数、「スト6について」「画面説明」の文章など）はそれぞれに重複して書かれている。**`moves.js` 以外の共通部分を変えるときは両方に同じ変更を入れること。**
 
 両者の主な違い:
 - PC版のみ: デジタルサイネージ用の自動再生モード（`IDLE_TIMEOUT` 無操作で開始、`AUTOPLAY_INTERVAL` ごとに次の技へ）と、↑↓キーでの技切り替え
@@ -23,7 +23,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## ページの構造（両ファイル共通）
 
 - `<head>` 冒頭のスクリプトで `prompt()` によるパスワード確認（`correctPassword`）。クライアント側だけのチェックなので、ソースを見れば誰でもパスワードを読める
-- `moveGuideData` 配列が全技の定義。メニューのカードは `initMenu()` がこの配列から生成する。技の追加・変更はこの配列を編集すれば足りる
+- `moves.js` の `moveGuideData` 配列が全技の定義。両ページがメインのスクリプトの直前に `<script src="moves.js">` で読み込み、`initMenu()` がこの配列からメニューのカードを生成する。技の追加・変更は `moves.js` だけを編集すれば足りる
+  - HTML を直接開いた場合（`file://`）にも動くよう、`moves.js` は通常のスクリプトとして読み込んでいる。`import`/`export`（ES モジュール）に変えると `file://` で動かなくなる
   - `poseImg` / `gameVideo` は文字列か配列。配列で渡すと、ポーズ画像は横に並べて表示し、動画は順番に連続再生する（右上に `1 / 2` のバッジが付く）
   - `category`（`基本` / `近距離攻撃` / `遠距離攻撃`）でタグの色が決まる → `getCategoryColorRGB()`
 - 右側の表示は `moveViewer`（技）、`aboutViewer`（スト6について）、`screenViewer`（画面説明）の3つの div を `style.display` で切り替えている
