@@ -668,7 +668,7 @@
     </div>
 
     <script>
-        // 15個の技データリスト
+        // 技データリスト
         // ★2つ表示させたい箇所（移動、ジャンプなど）は ["動画1のパス", "動画2のパス"] のようにカンマ区切りで入力します。
         const moveGuideData = [
             {
@@ -1020,7 +1020,7 @@
         let currentAutoplayIndex = 0;
         let currentSelectedMoveIndex = 0; // 現在選択中の技のインデックス
         const IDLE_TIMEOUT = 10000; // 10秒間操作がないと自動再生開始
-        const AUTOPLAY_INTERVAL = 8000; // 5秒ごとに次の技へ切り替え
+        const AUTOPLAY_INTERVAL = 8000; // 8秒ごとに次の技へ切り替え
 
         // CSS変数にアニメーション時間を動的に設定（ミリ秒 → 秒に変換）
         document.documentElement.style.setProperty('--autoplay-duration', `${AUTOPLAY_INTERVAL / 1000}s`);

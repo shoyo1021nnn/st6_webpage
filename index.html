@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>オープンキャンパス スト6デモ コマンド説明</title>
+    <link rel="icon" href="SF6_image/limu_icon.png">
+    <style>
+        :root {
+            --color-bg: #f8f9fa;
+            --color-surface: #ffffff;
+            --color-text: #222222;
+            --color-accent: #09a4a2;
+            --color-text-muted: rgba(0, 0, 0, 0.6);
+            --color-border: rgba(0, 0, 0, 0.15);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: var(--color-bg);
+            color: var(--color-text);
+            font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+        }
+
+        main {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        header img {
+            width: 48px;
+            height: 48px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        .lead {
+            margin: 0 0 32px;
+            color: var(--color-text-muted);
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .links a {
+            display: block;
+            padding: 20px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-left: 6px solid var(--color-accent);
+            border-radius: 8px;
+            box-shadow: 0 2px 6px var(--shadow-color);
+            color: var(--color-text);
+            text-decoration: none;
+            text-align: left;
+        }
+
+        .links a:hover,
+        .links a:focus-visible {
+            border-color: var(--color-accent);
+        }
+
+        .links strong {
+            display: block;
+            font-size: 1.15rem;
+            color: var(--color-accent);
+        }
+
+        .links span {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <img src="SF6_image/limu_icon.png" alt="">
+            <h1>スト6デモ コマンド説明</h1>
+        </header>
+        <p class="lead">ご利用の端末を選んでください</p>
+
+        <nav class="links">
+            <a href="fighter_tool_for_smartphoneVer.html">
+                <strong>スマホ版</strong>
+                <span>スマートフォンで見る方はこちら</span>
+            </a>
+            <a href="fighter_tool_for_PCVer.html">
+                <strong>PC版</strong>
+                <span>パソコン・会場のモニター用</span>
+            </a>
+        </nav>
+    </main>
+</body>
+
+</html>
